@@ -1,7 +1,7 @@
 {
   const $ = (id) => document.getElementById(id);
   // Résultats du moteur Kredilys, dossier fictif AGRO-DELTA : [favorable, note, échéance, couverture, couverture si ventes -10 %]
-  const GRILLE = {"300":{"24":[1,80,13893187,1.2411,0.9023],"36":[1,84,9725910,1.5977,1.1616],"48":[1,87,7648877,1.8647,1.3558],"60":[1,88,6407918,2.0716,1.5062],"72":[1,88,5584972,2.2362,1.6259]},"450":{"24":[0,71,20839781,0.9044,0.6575],"36":[1,79,14588864,1.1962,0.8697],"48":[1,82,11473315,1.4255,1.0364],"60":[1,84,9611877,1.6098,1.1705],"72":[1,86,8377458,1.7609,1.2803]},"750":{"24":[0,69,34732969,0.5863,0.4262],"36":[0,69,24314774,0.7961,0.5788],"48":[0,71,19122192,0.969,0.7045],"60":[0,75,16019796,1.1134,0.8096],"72":[1,77,13962430,1.2356,0.8984]}};
+  const GRILLE = {"300":{"24":[0,78,13893187,1.1514,0.8127],"36":[1,83,9725910,1.4823,1.0463],"48":[1,86,7648877,1.7301,1.2212],"60":[1,87,6407918,1.9221,1.3567],"72":[1,88,5584972,2.0747,1.4644]},"450":{"24":[0,70,20839781,0.8391,0.5922],"36":[0,76,14588864,1.1098,0.7834],"48":[1,80,11473315,1.3226,0.9335],"60":[1,82,9611877,1.4936,1.0542],"72":[1,84,8377458,1.6337,1.1531]},"750":{"24":[0,68,34732969,0.5439,0.3839],"36":[0,68,24314774,0.7386,0.5213],"48":[0,68,19122192,0.899,0.6346],"60":[0,72,16019796,1.033,0.7292],"72":[0,75,13962430,1.1464,0.8092]}};
   const nb = (x) => x.toFixed(2).replace('.', ',');
   const MAX = 2.4;
   const barre = (id, v, min) => { $(id).style.width = Math.min(100, v / MAX * 100) + '%'; $(id).className = +v.toFixed(2) >= min ? 'ok' : 'ko'; };
@@ -15,7 +15,7 @@
     $('r-c').textContent = nb(c); $('r-s').textContent = nb(s);
     barre('b-c', c, 1.2); barre('b-s', s, 1);
     $('r-l').textContent = (c < 1 ? "Les flux disponibles ne couvrent pas les échéances. Ce motif bloque le dossier, même si la note dépasse 60."
-      : !ok ? "Les flux couvrent à peine les échéances. La capacité de remboursement est jugée insuffisante, même si la note dépasse 60."
+      : !ok ? "Les flux couvrent les échéances, mais moins de 1,20 fois : la marge est sous le minimum. L'avis est défavorable, même si la note dépasse 60."
       : s < 1 ? "Le remboursement tient, mais une baisse des ventes de 10 % suffirait pour que les flux ne couvrent plus les échéances. Allonger la durée ou réduire le montant donne de l'air."
       : s < 1.195 ? 'Le remboursement tient, même en cas de baisse des ventes, mais avec peu de marge.'
       : 'Le remboursement reste confortable, même si les ventes baissent de 10 %.').replace(/'/g, '’');
@@ -35,7 +35,7 @@
   etapes.forEach((e) => suivi.observe(e));
 
   // Barème : [critère, points possibles, points du dossier fictif]
-  $('cent').innerHTML = [['Capacité de remboursement', 25, 25], ['Structure financière', 20, 14.1], ['Rentabilité', 15, 14.5], ['Liquidité', 10, 5.2], ['Tendance', 10, 10], ['Relation bancaire', 10, 9.3], ['Secteur et marché', 10, 9.4]]
+  $('cent').innerHTML = [['Capacité de remboursement', 25, 24.6], ['Structure financière', 20, 14.1], ['Rentabilité', 15, 14.5], ['Liquidité', 10, 5.2], ['Tendance', 10, 10], ['Relation bancaire', 10, 9.3], ['Secteur et marché', 10, 9.4]]
     .map(([n, p, o]) => `<li style="--p:${p};--o:${o / p * 100}%"><b>${p}</b><span>${n}</span></li>`).join('');
 
   // En-tête : transparent sur la photo, plein ensuite. Apparition douce des blocs.
