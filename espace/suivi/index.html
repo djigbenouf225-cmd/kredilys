@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tableau de bord, Kredilys</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="suivi.css"></head><body>
+<header><img src="../../img/logo-inverse.svg" alt="Kredilys" width="142" height="32"><span>Tableau de bord</span><button id="sortir" hidden>Se déconnecter</button></header>
+<main><p id="info" role="status" hidden></p>
+<section id="porte"><h1>Accès réservé au propriétaire</h1><p>Le code est envoyé à l’adresse Google qui possède la feuille des inscriptions. Personne d’autre ne peut le recevoir.</p>
+<button id="demander">Recevoir un code</button>
+<form id="ouvrir" novalidate><label for="code">Code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button>Ouvrir le tableau de bord</button></form></section>
+<div id="bord" hidden>
+<div class="titre"><h1>Qui utilise Kredilys</h1><p><span id="maj"></span> <button id="relire" class="lien">Actualiser</button> <a id="feuille" target="_blank" rel="noopener">Ouvrir la feuille Google</a></p></div>
+<dl id="tuiles"></dl>
+<section><h2>Temps d’utilisation par jour, 30 derniers jours</h2><div id="jours"></div><p id="bulle" aria-live="polite"></p></section>
+<section><h2>Par établissement</h2><div class="defile"><table id="etabs"></table></div></section>
+<section><h2>Par gestionnaire</h2><p class="filtre"><label for="cherche">Rechercher un nom ou un établissement</label><input id="cherche" type="search"></p><div class="defile"><table id="gens"></table></div>
+<p class="note">Le temps compte seulement quand l’outil est affiché et utilisé. Il s’arrête après 3 minutes sans geste. Le contenu des dossiers n’est jamais transmis. Pour fermer un accès, mettez « Bloqué » dans la colonne Statut de la feuille Google.</p></section></div>
+</main><script src="../adresse.js"></script><script src="suivi.js"></script></body></html>
