@@ -56,3 +56,5 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 .papier .entete{margin:4px 0 24px}.papier .entete th{width:170px;color:var(--mute);font-weight:400}.papier .graphe .gn{font-size:11pt;font-style:italic}.papier .graphe figcaption{font-size:12pt}
 .signature{margin:44px 0 0 auto;width:min(100%,360px);break-inside:avoid}.papier .signature p{text-align:left;margin:0 0 3px}.papier .signature p:first-child{margin-bottom:14px}.papier .signature .trait{margin-top:64px;border-top:1px solid var(--mute);padding-top:6px;color:var(--mute)}
 @media(max-width:600px){.papier .entete th{width:104px}.papier p,.papier li{hyphens:auto}}
+
+.decision td,.decision th[scope=row]{text-align:left;height:64px;font-weight:400}
