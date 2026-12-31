@@ -67,5 +67,5 @@
     div.append(dt, dd); $(ou).append(div);
   });
   lignes('coordonnees', champs.length ? champs : [['Contact', '']]);
-  lignes('legal', Object.entries(R.legal));
+  lignes('legal', Object.entries(R.legal).filter((c) => c[1]));
 }

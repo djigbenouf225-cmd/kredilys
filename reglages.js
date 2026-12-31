@@ -6,7 +6,7 @@ const REGLAGES = {
   whatsapp: '+225 07 08 08 12 52',
   horaires: 'Lundi à vendredi, 8h30 à 17h30',
   outil: '',       // adresse de la version de test ; vide = le bouton n'apparaît pas
-  // Mentions légales : une valeur vide s'affiche « À compléter »
+  // Mentions légales : une ligne vide n'apparaît pas sur le site
   legal: {
     'Produit': 'Kredilys',
     'Éditeur et développeur': 'AIF SARL (Africa Investment Fund)',
