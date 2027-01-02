@@ -38,13 +38,13 @@
   const gens = () => {
     const q = norme($('cherche').value), now = new Date(D.maintenant);
     table($('gens'), [['Gestionnaire'], ['Établissement'], ['Poste'], ['Inscrit le'], ['Statut'], ['Origine'], ['Dernière activité'], ['Connexions', 1], ['Temps', 1]],
-      D.G.filter((g) => !q || norme(`${g.nom} ${g.etablissement} ${g.courriel}`).includes(q)).map((g) => [[g.nom, g.courriel], [g.etablissement, g.type], g.poste, jour(g.le), g.statut === 'Actif' && !(new Date(g.fin) > now) ? 'Expiré' : g.statut, [g.origine, `jusqu’au ${jour(g.fin)}`], !g.vu ? 'Jamais entré' : now - g.vu < 300000 ? 'En ligne' : jour(g.vu), String(g.nb), duree(g.m)]), q ? 'Aucun résultat pour cette recherche.' : 'Aucune inscription pour le moment.');
+      D.G.filter((g) => !q || norme(`${g.nom} ${g.etablissement} ${g.courriel}`).includes(q)).map((g) => [[g.nom, g.courriel], [g.etablissement, g.type], g.poste, jour(g.le), g.statut === 'Actif' && !(new Date(g.fin) > now) ? 'Expiré' : g.statut, [g.origine, `jusqu’au ${jour(g.fin)}`], !g.vu ? 'Jamais entré' : now - g.vu < 300000 ? 'En ligne' : jour(g.vu), g.essais ? `${g.entrees} sur ${g.essais}` : String(g.nb), duree(g.m)]), q ? 'Aucun résultat pour cette recherche.' : 'Aucune inscription pour le moment.');
   };
   const lien = (c) => new URL('../#cle=' + c, location.href).href;
   const cles = () => {
     $('etat').textContent = `${D.acces.cle ? 'L’accès est réservé : il faut une clé pour s’inscrire.' : 'L’accès est libre : toute personne inscrite reçoit un code gratuit.'} Clés de vente utilisées : ${D.ventes.utilisees} sur ${D.ventes.creees}.`;
     $('exiger').checked = D.acces.cle; $('achat').value = D.acces.achat;
-    table($('invitations'), [['Établissement invité'], ['Lien à envoyer'], ['Places prises', 1], ['Durée', 1]], D.invitations.map((i) => [i.libelle, lien(i.cle), `${i.prises} sur ${i.places}`, `${i.jours} jours`]), 'Aucune invitation pour le moment.');
+    table($('invitations'), [['Établissement invité'], ['Lien à envoyer'], ['Places prises', 1], ['Essais par personne', 1], ['Durée', 1]], D.invitations.map((i) => [i.libelle, lien(i.cle), `${i.prises} sur ${i.places}`, String(i.essais), `${i.jours} jours`]), 'Aucune invitation pour le moment.');
   };
   const charger = async () => {
     D = await appel({ action: 'suivi', jeton: sessionStorage.getItem(CLE) }); const now = new Date(D.maintenant), S = D.seances;
@@ -68,7 +68,7 @@
     a.href = u; a.download = `cles-kredilys-${r.cles.length}.txt`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
     return `${r.cles.length} clés créées et téléchargées. Elles restent aussi dans l’onglet « Clés » de la feuille Google.`;
   });
-  admin('invite', async (jeton) => { const n = $('i-nom').value, r = await appel({ action: 'creerCles', jeton, pour: 'Invitation', libelle: n, nombre: $('i-nombre').value, jours: $('i-jours').value }); $('i-nom').value = ''; return `Invitation créée pour ${n}. Envoyez ce lien : ${lien(r.cles[0])}`; });
+  admin('invite', async (jeton) => { const n = $('i-nom').value, r = await appel({ action: 'creerCles', jeton, pour: 'Invitation', libelle: n, nombre: $('i-nombre').value, jours: $('i-jours').value, essais: $('i-essais').value }); $('i-nom').value = ''; return `Invitation créée pour ${n}. Envoyez ce lien : ${lien(r.cles[0])}`; });
   $('relire').onclick = fait($('relire'), charger); $('sortir').onclick = () => { fermer(); dire(''); }; $('cherche').oninput = gens;
   if (sessionStorage.getItem(CLE)) charger().catch((x) => dire(x.message, 'non'));
 }

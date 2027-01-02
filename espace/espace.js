@@ -32,7 +32,7 @@
   envoi($('entrer'), async (d) => {
     const r = await appel({ ...d, action: 'entrer' }), p = r.profil;
     try {
-      sessionStorage.setItem('kredilys-acces', JSON.stringify({ cle: r.cle, seance: r.seance, secondes: 0, profil: p }));
+      sessionStorage.setItem('kredilys-acces', JSON.stringify({ cle: r.cle, essai: r.essai || '', seance: r.seance, secondes: 0, profil: p }));
       // Le profil signe les rapports : prérempli à la première entrée, remplacé si une autre personne utilise ce poste
       const avant = JSON.parse(localStorage.getItem('kredilys-profil') || '{}');
       if (avant.courriel !== p.courriel) localStorage.setItem('kredilys-profil', JSON.stringify({ nom: p.nom, fonction: p.poste, etablissement: p.etablissement, courriel: p.courriel }));
