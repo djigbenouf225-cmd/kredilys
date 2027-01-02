@@ -4,12 +4,15 @@
   const voir = (v) => { for (const n of ['inscrire', 'entrer']) { $(n).hidden = n !== v; $('v-' + n).setAttribute('aria-pressed', n === v); } };
   $('v-inscrire').onclick = () => { dire(''); voir('inscrire'); }; $('v-entrer').onclick = () => { dire(''); voir('entrer'); };
   if (location.hash === '#code') voir('entrer');
+  const offerte = location.hash.match(/^#cle=([A-Za-z0-9-]{12,40})$/); if (offerte) { $('cle').value = offerte[1].toUpperCase(); history.replaceState(null, '', location.pathname); }
   const appel = async (corps) => {
     if (!SERVEUR) throw new Error('Les inscriptions ne sont pas encore ouvertes.');
     let r; try { r = await (await fetch(SERVEUR, { method: 'POST', body: JSON.stringify(corps) })).json(); }
     catch (e) { throw new Error('Le service ne répond pas. Vérifiez votre connexion, puis réessayez.'); }
     if (!r.ok) throw new Error(r.message); return r;
   };
+  // Accès réservé ou libre : réglé par le propriétaire depuis son tableau de bord
+  appel({ action: 'ouverture' }).then((r) => { $('cle').required = r.cle; if (!r.cle) $('cle').placeholder = 'Facultative pendant les tests'; if (/^https:\/\//.test(r.achat)) { $('acheter').href = r.achat; $('acheter').hidden = false; } }).catch(() => { /* le serveur contrôlera à l'envoi */ });
   const valide = (f) => {
     f.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
     const faux = [...f.elements].find((c) => c.willValidate && (!c.checkValidity() || (c.required && !c.value.trim())));

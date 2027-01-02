@@ -5,13 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="espace.css"></head><body>
 <aside><a class="logo" href="../"><img src="../img/logo-inverse.svg" alt="Kredilys, retour au site" width="160" height="36"></a>
-<div><h1>Votre espace pour tester Kredilys.</h1>
+<div><h1>Votre espace Kredilys.</h1>
 <ul><li>Dépouillez des états financiers et lisez les ratios.</li><li>Simulez le crédit demandé.</li><li>Obtenez le rapport pour le comité, signé à votre nom.</li></ul></div>
-<p class="petit">Pendant les tests, utilisez seulement des dossiers fictifs ou anonymisés. Un produit d’AIF SARL.</p></aside>
+<p class="petit">N’utilisez les données réelles d’un client qu’avec l’accord de votre établissement. Un produit d’AIF SARL.</p></aside>
 <main>
 <div class="choix" role="group" aria-label="Inscription ou connexion"><button type="button" id="v-inscrire" aria-pressed="true">Je m’inscris</button><button type="button" id="v-entrer" aria-pressed="false">J’ai mon code</button></div>
 <p id="info" role="status" tabindex="-1" hidden></p>
 <form id="inscrire" novalidate><h2>Inscription du gestionnaire</h2><p>Votre code d’accès personnel est envoyé à l’adresse que vous indiquez.</p>
+<label for="cle">Clé d’achat ou d’invitation</label><input id="cle" name="cle" aria-describedby="aide-cle" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="KRED-XXXX-XXXX-XXXX"><p id="aide-cle">Reçue après votre achat ou transmise par votre établissement. Elle sert aussi à prolonger un accès. <a id="acheter" target="_blank" rel="noopener" hidden>Acheter une licence</a></p>
 <label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required>
 <fieldset><legend>Votre établissement est</legend><label><input type="radio" name="type" value="Banque" checked> une banque</label><label><input type="radio" name="type" value="Microfinance"> une microfinance</label></fieldset>
 <label for="etablissement">Nom de l’établissement</label><input id="etablissement" name="etablissement" autocomplete="organization" maxlength="80" required>
@@ -19,11 +20,11 @@
 <datalist id="postes"><option>Gestionnaire de clientèle</option><option>Chargé d’affaires</option><option>Conseiller clientèle</option><option>Agent de crédit</option><option>Analyste crédit</option><option>Chef d’agence</option><option>Responsable des engagements</option></datalist>
 <label for="courriel">E-mail professionnel</label><input id="courriel" name="courriel" type="email" autocomplete="email" maxlength="120" required>
 <div class="piege" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
-<label class="case"><input type="checkbox" name="accord" required><span>J’accepte qu’AIF SARL conserve ces informations et mesure mes connexions et mon temps d’utilisation, pour gérer mon accès et améliorer l’outil. Je m’engage à ne saisir aucune donnée réelle de client.</span></label>
+<label class="case"><input type="checkbox" name="accord" required><span>J’accepte qu’AIF SARL conserve ces informations et mesure mes connexions et mon temps d’utilisation, pour gérer mon accès et améliorer l’outil. Je n’utilise les données réelles d’un client qu’avec l’accord de mon établissement.</span></label>
 <button class="ok">Recevoir mon code</button></form>
 <form id="entrer" novalidate hidden><h2>Entrer dans mon espace</h2><p>Le code se trouve dans l’e-mail envoyé par Kredilys. Regardez aussi les courriers indésirables.</p>
 <label for="courriel2">E-mail utilisé à l’inscription</label><input id="courriel2" name="courriel" type="email" autocomplete="email" maxlength="120" required>
 <label for="code">Code d’accès</label><input id="code" name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="12" required>
 <button class="ok">Entrer dans mon espace</button><button type="button" class="lien" id="renvoyer">Recevoir à nouveau mon code</button></form>
-<details><summary>Que deviennent mes informations ?</summary><p>AIF SARL, éditeur de Kredilys, enregistre votre nom, votre établissement, votre poste, votre e-mail, vos connexions et votre temps d’utilisation dans un tableur Google. Seul le gérant d’AIF SARL les consulte. Elles ne sont ni vendues ni publiées. Elles sont supprimées au plus tard 12 mois après la fin de votre accès. Pour les consulter, les corriger ou les faire supprimer, écrivez à <a id="contact" href="../#contact">AIF SARL</a>.</p><p>Les fichiers que vous ouvrez dans l’outil restent dans votre navigateur. Ils ne sont pas envoyés à AIF SARL.</p></details>
+<details><summary>Que deviennent mes informations ?</summary><p>AIF SARL, éditeur de Kredilys, enregistre votre nom, votre établissement, votre poste, votre e-mail, l’origine de votre accès, vos connexions et votre temps d’utilisation dans un tableur Google. Seul le gérant d’AIF SARL les consulte. Elles ne sont ni vendues ni publiées. Elles sont supprimées au plus tard 12 mois après la fin de votre accès. Pour les consulter, les corriger ou les faire supprimer, écrivez à <a id="contact" href="../#contact">AIF SARL</a>.</p><p>Les fichiers que vous ouvrez dans l’outil restent dans votre navigateur. Ils ne sont pas envoyés à AIF SARL.</p></details>
 </main><script src="adresse.js"></script><script src="espace.js"></script></body></html>

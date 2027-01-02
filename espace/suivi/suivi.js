@@ -37,8 +37,14 @@
   };
   const gens = () => {
     const q = norme($('cherche').value), now = new Date(D.maintenant);
-    table($('gens'), [['Gestionnaire'], ['Établissement'], ['Poste'], ['Inscrit le'], ['Statut'], ['Dernière activité'], ['Connexions', 1], ['Temps', 1]],
-      D.G.filter((g) => !q || norme(`${g.nom} ${g.etablissement} ${g.courriel}`).includes(q)).map((g) => [[g.nom, g.courriel], [g.etablissement, g.type], g.poste, jour(g.le), g.statut === 'Actif' && !(new Date(g.fin) > now) ? 'Expiré' : g.statut, !g.vu ? 'Jamais entré' : now - g.vu < 300000 ? 'En ligne' : jour(g.vu), String(g.nb), duree(g.m)]), q ? 'Aucun résultat pour cette recherche.' : 'Aucune inscription pour le moment.');
+    table($('gens'), [['Gestionnaire'], ['Établissement'], ['Poste'], ['Inscrit le'], ['Statut'], ['Origine'], ['Dernière activité'], ['Connexions', 1], ['Temps', 1]],
+      D.G.filter((g) => !q || norme(`${g.nom} ${g.etablissement} ${g.courriel}`).includes(q)).map((g) => [[g.nom, g.courriel], [g.etablissement, g.type], g.poste, jour(g.le), g.statut === 'Actif' && !(new Date(g.fin) > now) ? 'Expiré' : g.statut, [g.origine, `jusqu’au ${jour(g.fin)}`], !g.vu ? 'Jamais entré' : now - g.vu < 300000 ? 'En ligne' : jour(g.vu), String(g.nb), duree(g.m)]), q ? 'Aucun résultat pour cette recherche.' : 'Aucune inscription pour le moment.');
+  };
+  const lien = (c) => new URL('../#cle=' + c, location.href).href;
+  const cles = () => {
+    $('etat').textContent = `${D.acces.cle ? 'L’accès est réservé : il faut une clé pour s’inscrire.' : 'L’accès est libre : toute personne inscrite reçoit un code gratuit.'} Clés de vente utilisées : ${D.ventes.utilisees} sur ${D.ventes.creees}.`;
+    $('exiger').checked = D.acces.cle; $('achat').value = D.acces.achat;
+    table($('invitations'), [['Établissement invité'], ['Lien à envoyer'], ['Places prises', 1], ['Durée', 1]], D.invitations.map((i) => [i.libelle, lien(i.cle), `${i.prises} sur ${i.places}`, `${i.jours} jours`]), 'Aucune invitation pour le moment.');
   };
   const charger = async () => {
     D = await appel({ action: 'suivi', jeton: sessionStorage.getItem(CLE) }); const now = new Date(D.maintenant), S = D.seances;
@@ -47,13 +53,22 @@
     $('tuiles').replaceChildren(...[['Gestionnaires inscrits', D.G.length], ['Établissements', E.size], ['Actifs ces 7 derniers jours', D.G.filter((g) => now - g.vu < 6048e5).length], ['Temps total d’utilisation', duree(D.G.reduce((a, g) => a + g.m, 0))]].map(([t, v]) => { const d = el('div'); d.append(el('dt', t), el('dd', v)); return d; }));
     graphe(S, now);
     table($('etabs'), [['Établissement'], ['Inscrits', 1], ['Ont utilisé l’outil', 1], ['Temps total', 1]], [...E.values()].sort((a, b) => b.m - a.m || b.i - a.i).map((e) => [[e.n, e.t], String(e.i), String(e.a), duree(e.m)]), 'Aucune inscription pour le moment.');
-    gens(); $('maj').textContent = `Relevé à ${now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}.`;
+    gens(); cles(); $('maj').textContent = `Relevé à ${now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}.`;
     if (/^https:\/\/docs\.google\.com\//.test(D.feuille)) $('feuille').href = D.feuille;
     dire(''); $('porte').hidden = true; $('bord').hidden = $('sortir').hidden = false; $('jours').scrollLeft = 9999;
   };
   const fait = (b, f) => async (e) => { e.preventDefault(); b.disabled = true; try { await f(); } catch (x) { dire(x.message, 'non'); } finally { b.disabled = false; } };
   $('demander').onclick = fait($('demander'), async () => { dire((await appel({ action: 'codeSuivi' })).message); $('code').focus(); });
   $('ouvrir').onsubmit = fait($('ouvrir').querySelector('button'), async () => { sessionStorage.setItem(CLE, (await appel({ action: 'entrerSuivi', code: $('code').value })).jeton); $('code').value = ''; await charger(); });
+  const resultat = (t) => { $('resultat').textContent = t; $('resultat').hidden = false; };
+  const admin = (id, f) => { const b = $(id).querySelector('button'); $(id).onsubmit = async (e) => { e.preventDefault(); b.disabled = true; $('resultat').hidden = true; try { const t = await f(sessionStorage.getItem(CLE)); await charger(); resultat(t); } catch (x) { if (D) resultat(x.message); else dire(x.message, 'non'); } finally { b.disabled = false; } }; };
+  admin('reglage', async (jeton) => { const r = await appel({ action: 'reglerAcces', jeton, cle: $('exiger').checked, achat: $('achat').value.trim() }); return r.cle ? 'Enregistré : une clé est maintenant nécessaire pour s’inscrire.' : 'Enregistré : l’inscription est libre.'; });
+  admin('vente', async (jeton) => {
+    const r = await appel({ action: 'creerCles', jeton, pour: 'Vente', nombre: $('v-nombre').value, jours: $('v-jours').value }), a = el('a'), u = URL.createObjectURL(new Blob([r.cles.join('\r\n') + '\r\n'], { type: 'text/plain' }));
+    a.href = u; a.download = `cles-kredilys-${r.cles.length}.txt`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    return `${r.cles.length} clés créées et téléchargées. Elles restent aussi dans l’onglet « Clés » de la feuille Google.`;
+  });
+  admin('invite', async (jeton) => { const n = $('i-nom').value, r = await appel({ action: 'creerCles', jeton, pour: 'Invitation', libelle: n, nombre: $('i-nombre').value, jours: $('i-jours').value }); $('i-nom').value = ''; return `Invitation créée pour ${n}. Envoyez ce lien : ${lien(r.cles[0])}`; });
   $('relire').onclick = fait($('relire'), charger); $('sortir').onclick = () => { fermer(); dire(''); }; $('cherche').oninput = gens;
   if (sessionStorage.getItem(CLE)) charger().catch((x) => dire(x.message, 'non'));
 }
